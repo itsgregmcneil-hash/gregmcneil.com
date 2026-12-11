@@ -354,6 +354,17 @@
                 "EOS & NYX": "./assets/food/EOS & NYX.jpg",
                 "Second Story": "./assets/food/SecondStory.jpg",
                 "La Mar": "./assets/food/La Mar.jpg",
+                "The Magic Table": "./assets/food/the-magic-table.jpg",
+                "Abaca": "./assets/food/abaca.jpg",
+                "Dragon Horse": "./assets/food/dragon-horse.jpg",
+                "Kajiken": "./assets/food/kajiken.jpg",
+                "Causwells": "./assets/food/causwells.jpg",
+                "Foodieland": "./assets/food/foodieland.jpg",
+                "Treehouse Hotel Silicon Valley": "./assets/food/treehouse-hotel-silicon-valley.jpg",
+                "Athanor": "./assets/food/athanor.jpg",
+                "Macy's": "./assets/food/macys.jpg",
+                "T&T": "./assets/food/t-and-t.jpg",
+                "Rockstar Hibachi": "./assets/food/rockstar-hibachi.jpg",
                 "The Escape Game": "./assets/video/EscapeGame.jpg",
             };
 
@@ -792,7 +803,7 @@
                         title: "Treehouse Hotel Silicon Valley",
                         year: 2026,
                         category: "Food",
-                        desc: "Treehouse Hotel Silicon Valley brings a playful approach to hospitality and dining. Its culinary offerings, anchored by award-winning chef Stephanie Izard's Valley Goat restaurant, combine globally inspired flavors with seasonal California ingredients in a relaxed, nature-inspired setting.",
+                        desc: "Treehouse Hotel Silicon Valley celebrates Oktoberfest with a relaxed outdoor beer garden experience, pairing beer and Bavarian-inspired favorites like pretzels and sausages with wood-fired-style pizzas. The festive setting brings a taste of the German tradition to Silicon Valley.",
                         attachments: [
                             ["Instagram Reel", "https://www.instagram.com/p/DeK38AZv7Ym/"],
                         ],
@@ -810,7 +821,7 @@
                         title: "Macy's",
                         year: 2026,
                         category: "Food",
-                        desc: "Macy's Union Square offers a different side of the iconic department store, combining shopping with cafés, dining experiences, and specialty food offerings. It presents an opportunity to explore how food and hospitality can complement a traditional retail experience.",
+                        desc: "MacKenzie-Childs brings its signature whimsical designs to Macy’s with its first-ever pop-up café. Festive holiday décor, distinctive checkered tableware, tea, and sweet treats bring the homeware brand to life through a playful seasonal dining experience.",
                         attachments: [
                             ["Instagram Reel", "https://www.instagram.com/p/DelCyLkOcoJ/"],
                         ],
@@ -819,7 +830,7 @@
                         title: "T&T",
                         year: 2026,
                         category: "Food",
-                        desc: "Canada's popular Asian supermarket chain brings an expansive culinary marketplace to the Bay Area, combining specialty groceries with freshly prepared Asian dishes, bakery items, and street food. From Chinese barbecue to fresh pastries and sushi, T&T is as much a destination for food discovery as it is for grocery shopping.",
+                        desc: "Canada’s largest Asian supermarket chain brings its expansive culinary marketplace to San Francisco. The opening offers a look at the store’s specialty groceries and freshly prepared Asian dishes, making it a destination for food discovery as well as everyday shopping.",
                         attachments: [
                             ["Instagram Reel", "https://www.instagram.com/p/DfXiLXFAWwS/"],
                         ],
@@ -855,6 +866,10 @@
                     IMAGES[item.title] ||
                     PLACEHOLDERS[item.category] ||
                     PLACEHOLDERS.Other;
+                img.onerror = () => {
+                    img.onerror = null;
+                    img.src = PLACEHOLDERS[item.category] || PLACEHOLDERS.Other;
+                };
                 img.src = src;
                 img.alt = item.title + " thumbnail";
 
@@ -923,6 +938,10 @@
                     PLACEHOLDERS[item.category] ||
                     PLACEHOLDERS.Other;
                 if (mImg) {
+                    mImg.onerror = () => {
+                        mImg.onerror = null;
+                        mImg.src = PLACEHOLDERS[item.category] || PLACEHOLDERS.Other;
+                    };
                     mImg.src = src;
                     mImg.alt = item.title;
                     mImg.style.display = "block";
